@@ -103,7 +103,7 @@ export default function LoginPage() {
             {/* Enlace para recuperar contraseña */}
             {/* Estilos: texto pequeño, gris, cambia a color primario al hover */}
             <Link
-              href="/forgot-password"
+              href="/recuperar"
               className="text-center text-sm text-muted-foreground hover:text-primary transition-colors"
             >
               ¿Olvidaste tu contraseña?
