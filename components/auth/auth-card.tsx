@@ -60,15 +60,35 @@ interface AuthCardProps {
  */
 export function AuthCard({ title, description, children }: AuthCardProps) {
   return (
-    // Card: Contenedor principal con sombra
+    // Card: Contenedor principal con sombra e imagen de fondo
     // - w-full: Ocupa todo el ancho disponible
     // - max-w-md: Pero no más de 448px (tamaño "medium")
     // - shadow-lg: Sombra grande para dar profundidad
-    <Card className="w-full max-w-md shadow-lg">
+    // - relative + overflow-hidden: Para posicionar la imagen de fondo
+    // - min-h-[500px]: Altura mínima para mostrar bien la imagen
+    <Card className="w-full max-w-md shadow-lg relative overflow-hidden min-h-[500px] border-primary/20">
+      
+      {/* Imagen de fondo de Snoopy */}
+      {/* - absolute: Posicionada de forma absoluta dentro de la tarjeta */}
+      {/* - bottom-0 left-0: En la esquina inferior izquierda */}
+      {/* - opacity-30: Semi-transparente para no interferir con el texto */}
+      {/* - pointer-events-none: No intercepta clics del mouse */}
+      {/* - z-0: Detrás del contenido */}
+      <div 
+        className="absolute bottom-0 left-0 w-full h-full pointer-events-none z-0"
+        style={{
+          backgroundImage: "url('/images/snoopy-bg.jpeg')",
+          backgroundSize: "contain",
+          backgroundPosition: "bottom left",
+          backgroundRepeat: "no-repeat",
+          opacity: 0.4,
+        }}
+      />
       
       {/* CardHeader: Sección superior con título y descripción */}
       {/* text-center: Centra el texto horizontalmente */}
-      <CardHeader className="text-center">
+      {/* relative z-10: Por encima de la imagen de fondo */}
+      <CardHeader className="text-center relative z-10">
         
         {/* CardTitle: Título principal en tamaño grande */}
         <CardTitle className="text-2xl">{title}</CardTitle>
@@ -81,7 +101,8 @@ export function AuthCard({ title, description, children }: AuthCardProps) {
       </CardHeader>
       
       {/* CardContent: Área donde va el formulario (children) */}
-      <CardContent>{children}</CardContent>
+      {/* relative z-10: Por encima de la imagen de fondo */}
+      <CardContent className="relative z-10">{children}</CardContent>
     </Card>
   )
 }
