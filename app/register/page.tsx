@@ -7,13 +7,14 @@ import { FieldGroup } from "@/components/ui/field"
 // Pagina de registro - Ruta: /register
 export default function RegisterPage() {
   return (
-    <main className="flex min-h-screen items-center justify-center bg-muted/40 px-4 py-12">
+    <main className="flex min-h-screen items-center justify-center bg-muted/40 px-4 py-8">
       <AuthCard
         title="Crear cuenta"
         description="Completa tus datos para registrarte"
       >
         <form className="flex flex-col gap-6">
           <FieldGroup>
+            {/* Datos personales */}
             <AuthFormInput
               id="name"
               label="Nombre completo"
@@ -22,12 +23,50 @@ export default function RegisterPage() {
               autoComplete="name"
             />
             <AuthFormInput
+              id="cedula"
+              label="Cedula"
+              type="text"
+              placeholder="Ej: 12345678"
+              autoComplete="off"
+            />
+            <AuthFormInput
+              id="birthdate"
+              label="Fecha de nacimiento"
+              type="date"
+              autoComplete="bday"
+            />
+            
+            {/* Contacto */}
+            <AuthFormInput
               id="email"
               label="Correo electronico"
               type="email"
               placeholder="tu@email.com"
               autoComplete="email"
             />
+            <AuthFormInput
+              id="phone"
+              label="Telefono"
+              type="tel"
+              placeholder="Ej: 0412-1234567"
+              autoComplete="tel"
+            />
+            <AuthFormInput
+              id="phoneAlt"
+              label="Telefono alternativo (opcional)"
+              type="tel"
+              placeholder="Ej: 0212-1234567"
+              autoComplete="tel"
+            />
+            <AuthFormInput
+              id="address"
+              label="Direccion"
+              type="text"
+              placeholder="Tu direccion completa"
+              autoComplete="street-address"
+            />
+            
+            {/* Credenciales */}
             <AuthFormInput
               id="password"
               label="Contrasena"

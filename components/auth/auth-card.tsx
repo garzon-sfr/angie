@@ -15,7 +15,7 @@ interface AuthCardProps {
 // Tarjeta contenedora para formularios de autenticacion con imagen de fondo
 export function AuthCard({ title, description, children }: AuthCardProps) {
   return (
-    <Card className="w-full max-w-md shadow-lg relative overflow-hidden min-h-[500px] border-primary/20">
+    <Card className="w-full max-w-md shadow-lg relative overflow-hidden max-h-[90vh] flex flex-col border-primary/20">
       {/* Imagen de fondo */}
       <div 
         className="absolute bottom-0 left-0 w-full h-full pointer-events-none z-0"
@@ -28,14 +28,14 @@ export function AuthCard({ title, description, children }: AuthCardProps) {
         }}
       />
       
-      <CardHeader className="text-center relative z-10">
+      <CardHeader className="text-center relative z-10 flex-shrink-0">
         <CardTitle className="text-2xl">{title}</CardTitle>
         {description && (
           <CardDescription className="text-base">{description}</CardDescription>
         )}
       </CardHeader>
       
-      <CardContent className="relative z-10">{children}</CardContent>
+      <CardContent className="relative z-10 overflow-y-auto flex-1">{children}</CardContent>
     </Card>
   )
 }
