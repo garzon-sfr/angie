@@ -1,20 +1,47 @@
 {
-  "users": [],
+  "users": [
+    {
+      "id": "8e615c09-89a6-4f3a-aa5d-2b5fda7c2ce3",
+      "nombre": "garzaa",
+      "email": "agarzon050@gmail.com",
+      "password": "12120527",
+      "cedula": "131311",
+      "fechaNacimiento": "1010-11-12",
+      "telefono": "13213132",
+      "telefonoAlternativo": "12121",
+      "direccion": "Cra 50 Santander",
+      "rol": "usuario",
+      "createdAt": "2026-04-16T16:19:54.806Z"
+    }
+  ],
   "roles": [
     {
       "id": "admin",
       "nombre": "Administrador",
-      "permisos": ["dashboard", "usuarios", "configuracion", "reportes", "todo"]
+      "permisos": [
+        "dashboard",
+        "usuarios",
+        "configuracion",
+        "reportes",
+        "todo"
+      ]
     },
     {
       "id": "usuario",
       "nombre": "Usuario",
-      "permisos": ["dashboard", "perfil"]
+      "permisos": [
+        "dashboard",
+        "perfil"
+      ]
     },
     {
       "id": "moderador",
       "nombre": "Moderador",
-      "permisos": ["dashboard", "usuarios", "reportes"]
+      "permisos": [
+        "dashboard",
+        "usuarios",
+        "reportes"
+      ]
     }
   ]
 }

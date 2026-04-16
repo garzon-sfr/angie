@@ -4,6 +4,7 @@ import { useEffect, useState } from "react"
 import { useRouter } from "next/navigation"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
+import { DashboardNav } from "@/components/dashboard/dashboard-nav"
 import { obtenerNombreRol } from "@/lib/auth"
 
 interface User {
@@ -18,7 +19,6 @@ interface User {
   rol: string
 }
 
-// Dashboard del usuario - Ruta: /dashboard
 export default function DashboardPage() {
   const router = useRouter()
   const [user, setUser] = useState<User | null>(null)
@@ -47,18 +47,27 @@ export default function DashboardPage() {
 
   return (
     <main className="min-h-screen bg-muted/40 p-6">
-      <div className="max-w-2xl mx-auto">
+      <div className="max-w-4xl mx-auto space-y-6">
+        {/* Header con logout */}
+        <div className="flex items-center justify-between">
+          <div>
+            <h1 className="text-2xl font-bold">Bienvenido, {user.nombre}</h1>
+            <p className="text-muted-foreground">
+              Rol: <span className="font-medium text-primary">{obtenerNombreRol(user.rol)}</span>
+            </p>
+          </div>
+          <Button variant="outline" onClick={handleLogout}>
+            Cerrar sesion
+          </Button>
+        </div>
+
+        {/* Navegacion segun rol */}
+        <DashboardNav rol={user.rol} />
+
+        {/* Info del usuario */}
         <Card className="shadow-lg border-primary/20">
-          <CardHeader className="flex flex-row items-center justify-between">
-            <div>
-              <CardTitle className="text-2xl">Bienvenido, {user.nombre}</CardTitle>
-              <p className="text-sm text-muted-foreground mt-1">
-                Rol: <span className="font-medium text-primary">{obtenerNombreRol(user.rol)}</span>
-              </p>
-            </div>
-            <Button variant="outline" onClick={handleLogout}>
-              Cerrar sesion
-            </Button>
+          <CardHeader>
+            <CardTitle>Mi informacion</CardTitle>
           </CardHeader>
           <CardContent>
             <div className="grid gap-4">
