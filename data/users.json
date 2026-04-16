@@ -1,17 +1,17 @@
 {
   "users": [
     {
-      "id": "8e615c09-89a6-4f3a-aa5d-2b5fda7c2ce3",
-      "nombre": "garzaa",
-      "email": "agarzon050@gmail.com",
-      "password": "12120527",
-      "cedula": "131311",
-      "fechaNacimiento": "1010-11-12",
-      "telefono": "13213132",
-      "telefonoAlternativo": "12121",
+      "id": "8ea2180e-b9d3-46f5-824c-a9b2cb67cb85",
+      "nombre": "Admin test",
+      "email": "admin@test.com",
+      "password": "admin123",
+      "cedula": "123456789",
+      "fechaNacimiento": "2026-01-01",
+      "telefono": "1234567891",
+      "telefonoAlternativo": "112121212",
       "direccion": "Cra 50 Santander",
-      "rol": "usuario",
-      "createdAt": "2026-04-16T16:19:54.806Z"
+      "rol": "admin",
+      "createdAt": "2026-04-16T16:53:27.481Z"
     }
   ],
   "roles": [
