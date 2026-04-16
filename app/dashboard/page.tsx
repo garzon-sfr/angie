@@ -4,6 +4,7 @@ import { useEffect, useState } from "react"
 import { useRouter } from "next/navigation"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
+import { obtenerNombreRol } from "@/lib/auth"
 
 interface User {
   id: string
@@ -14,6 +15,7 @@ interface User {
   telefono: string
   telefonoAlternativo?: string
   direccion: string
+  rol: string
 }
 
 // Dashboard del usuario - Ruta: /dashboard
@@ -48,7 +50,12 @@ export default function DashboardPage() {
       <div className="max-w-2xl mx-auto">
         <Card className="shadow-lg border-primary/20">
           <CardHeader className="flex flex-row items-center justify-between">
-            <CardTitle className="text-2xl">Bienvenido, {user.nombre}</CardTitle>
+            <div>
+              <CardTitle className="text-2xl">Bienvenido, {user.nombre}</CardTitle>
+              <p className="text-sm text-muted-foreground mt-1">
+                Rol: <span className="font-medium text-primary">{obtenerNombreRol(user.rol)}</span>
+              </p>
+            </div>
             <Button variant="outline" onClick={handleLogout}>
               Cerrar sesion
             </Button>

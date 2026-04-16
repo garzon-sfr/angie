@@ -13,6 +13,7 @@ interface User {
   telefono: string
   telefonoAlternativo?: string
   direccion: string
+  rol: string
   createdAt: string
 }
 
@@ -53,7 +54,7 @@ export async function POST(request: Request) {
       return NextResponse.json({ error: "La cedula ya esta registrada" }, { status: 400 })
     }
 
-    // Crear nuevo usuario
+    // Crear nuevo usuario (rol por defecto: usuario)
     const newUser: User = {
       id: crypto.randomUUID(),
       nombre,
@@ -64,6 +65,7 @@ export async function POST(request: Request) {
       telefono,
       telefonoAlternativo: telefonoAlternativo || undefined,
       direccion,
+      rol: "usuario",
       createdAt: new Date().toISOString(),
     }
 

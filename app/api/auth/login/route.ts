@@ -13,6 +13,7 @@ interface User {
   telefono: string
   telefonoAlternativo?: string
   direccion: string
+  rol: string
   createdAt: string
 }
 
